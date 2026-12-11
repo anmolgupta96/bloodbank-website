@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}
+<h1>Request blood</h1><form method="post"><input type="hidden" name="token" value="{{ session.token }}"><label>Patient name<input name="patient" required></label><label>Blood group<select name="blood_group" required>{% for x in groups %}<option>{{ x }}</option>{% endfor %}</select></label><label>Units<input type="number" name="units" min="1" max="10" required></label><label>Hospital<input name="hospital" required></label><label>Phone<input name="phone" pattern="[0-9]{10}" required></label><button>Send request</button></form>
+{% endblock %}

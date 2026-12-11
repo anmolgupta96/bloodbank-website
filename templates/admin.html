@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>Admin</h1><h2>Stock</h2>{% for s in stock %}<form method="post" class="row"><input type="hidden" name="token" value="{{ session.token }}"><b>{{ s.blood_group }}</b><input type="hidden" name="stock_group" value="{{ s.blood_group }}"><input type="number" min="0" name="units" value="{{ s.units }}"><button>Save</button></form>{% endfor %}
+<h2>Requests</h2><table>{% for r in requests %}<tr><td>{{ r.patient }}</td><td>{{ r.blood_group }} × {{ r.units }}</td><td>{{ r.hospital }}</td><td>{{ r.phone }}</td><td>{% if r.status=='Pending' %}<form method="post"><input type="hidden" name="token" value="{{ session.token }}"><button name="approve" value="{{ r.id }}">Approve</button></form>{% else %}{{ r.status }}{% endif %}</td></tr>{% else %}<tr><td>No requests yet.</td></tr>{% endfor %}</table>
+<h2>Donors</h2><table>{% for d in donors %}<tr><td>{{ d.name }}</td><td>{{ d.blood_group }}</td><td>{{ d.city }}</td><td>{{ d.phone }}</td></tr>{% else %}<tr><td>No donors yet.</td></tr>{% endfor %}</table>
+{% endblock %}

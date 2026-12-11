@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Give blood, save a life</h1><p>Register as a donor or ask the blood bank for units.</p>
+<a class="btn" href="/donate">Donate blood</a> <a class="btn" href="/request">Request blood</a></section>
+<h2>Blood in stock</h2>
+<div class="stock">{% for s in stock %}<div><div class="drop"><b>{{ s.blood_group }}</b></div>{{ s.units }} units</div>{% endfor %}</div>
+{% endblock %}

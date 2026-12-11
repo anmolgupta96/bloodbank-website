@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h1>Find donors</h1><form><label>Blood group<select name="blood_group"><option value="">Any</option>{% for x in groups %}<option {% if x==group %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></label><label>City<input name="city" value="{{ city }}"></label><button>Search</button></form>
+<table><tr><th>Name</th><th>Group</th><th>City</th></tr>{% for d in donors %}<tr><td>{{ d.name }}</td><td>{{ d.blood_group }}</td><td>{{ d.city }}</td></tr>{% else %}<tr><td colspan="3">No donors found. Try another group or city.</td></tr>{% endfor %}</table>
+{% endblock %}
